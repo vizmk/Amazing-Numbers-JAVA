@@ -3,41 +3,49 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        //dichiarazione varibili
+        boolean bEven=false;
+        boolean bOdd=false;
+        boolean bBuzz=false;
+        boolean bDuck=false;
 
         System.out.println("Enter a natural number:");
-        long nNumber = scanner.nextLong();
+        int nNatural= scanner.nextInt();
 
-        if (nNumber < 1) {
-            System.out.println("This number is not natural!");
-            return;
+        //inizio stampa
+        if(nNatural<=0){
+            System.out.println("this number is not natural!");
         }
-
-        // Parity
-        if (nNumber % 2 == 0) {
-            System.out.println("This number is Even.");
-        } else {
-            System.out.println("This number is Odd.");
+        System.out.println("properties of "+nNatural);
+        //pari o dispari
+        if(nNatural%2==0){
+            bEven=true;
+            System.out.println("        even: "+bEven);
+            System.out.println("         odd: "+bOdd);
+        }else{
+            bOdd=true;
+            System.out.println("        even: "+bEven);
+            System.out.println("         odd: "+bOdd);
         }
-
-        // Buzz logic
-        boolean isDivBy7 = (nNumber % 7 == 0);
-        boolean endsWith7 = (nNumber % 10 == 7);
+        // numeri buzz
+        boolean isDivBy7 = (nNatural % 7 == 0);
+        boolean endsWith7 = (nNatural % 10 == 7);
 
         if (isDivBy7 || endsWith7) {
-            System.out.println("It is a Buzz number.");
-            System.out.println("Explanation:");
-
-            if (isDivBy7 && endsWith7) {
-                System.out.println(nNumber + " is divisible by 7 and ends with 7.");
-            } else if (isDivBy7) {
-                System.out.println(nNumber + " is divisible by 7.");
-            } else {
-                System.out.println(nNumber + " ends with 7.");
-            }
-        } else {
-            System.out.println("It is not a Buzz number.");
-            System.out.println("Explanation:");
-            System.out.println(nNumber + " is neither divisible by 7 nor does it end with 7.");
+            bBuzz=true;
+            System.out.println("        buzz: "+bBuzz);
+        }else{
+            System.out.println("        buzz: "+bBuzz);
+        }
+        //numeri duck
+        //trasformo int to string
+        String duck=String.valueOf(nNatural);
+        if(duck.contains("0") ){
+            bDuck=true;
+            System.out.println("        duck: "+bDuck);
+        }else{
+            System.out.println("        duck: "+bDuck);
         }
     }
 }
+
